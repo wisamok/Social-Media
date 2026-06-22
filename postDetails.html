@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- import Bootstrap -->
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="index.html">
+    <link
+      rel="stylesheet"
+      href="./node_modules/bootstrap/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    
+    <!-- import Bootstrap -->
+    <title>Post Detils</title>
+    <style>
+      a {
+        text-decoration: none;
+      }
+      body {
+        background-color: #e6d9e5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- MODALS -->
+
+    <!-- LOGIN MODAL -->
+    <div
+      class="modal fade"
+      id="exampleModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Login</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >User Name:</label
+                >
+                <input type="text" class="form-control" id="userName-input" />
+              </div>
+              <div class="mb-3">
+                <label for="message-text" class="col-form-label"
+                  >Password:</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="password-input"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" class="btn btn-primary" onclick="loginBtn()">
+              Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- LOGIN MODAL -->
+
+    <!-- REGISTER MODAL -->
+    <div
+      class="modal fade"
+      id="registerModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5">Register</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-username" class="col-form-label"
+                  >User Name:</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="reg-userName-input"
+                  value="wisamok"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label">Name:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="Name-input"
+                  value="Wisam"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="message-text" class="col-form-label"
+                  >Password:</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="reg-password-input"
+                  value="123456"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >Image:</label
+                >
+                <input
+                  type="file"
+                  class="form-control"
+                  id="image-register-input"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="registerBtn()"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- REGISTER MODAL -->
+
+
+    <!-- ALERT -->
+    <div
+      id="liveAlertPlaceholder"
+      class="fade show"
+      style="position: fixed; bottom: 0; right: 0; z-index: 1000; width: 20%"
+    ></div>
+
+    <!-- ALERT -->
+
+    <!-- MODALS -->
+
+    <!-- NAVIGATION BAR -->
+    <div class="container">
+      <nav
+        class="navbar navbar-expand-lg bg-body-tertiary shadow-lg p-3 mb-5 bg-body-tertiary rounded mt-2"
+      >
+        <div class="container-fluid">
+          <a class="navbar-brand" href="index.html">Tarmeez</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Profile</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Login and Register dev -->
+          <div class="d-flex gap-2 p-2 bg-red">
+            <button
+              data-bs-toggle="modal"
+              data-bs-target="#exampleModal"
+              class="btn btn-outline-primary"
+              type="submit"
+              id="login-btn"
+            >
+              Login
+            </button>
+            <button
+              data-bs-toggle="modal"
+              data-bs-target="#registerModal"
+              class="btn btn-outline-primary"
+              type="submit"
+              id="register-btn"
+            >
+              Register
+            </button>
+          </div>
+          <!-- Login and Register dev -->
+           <!-- Image and name dev -->
+          <div class="d-flex gap-2 p-2" id="profile-div">
+            <b
+            id="profile-name"
+            style="color: black; font-size: 16px; padding: 10px;"
+            ></b>
+            <img src=""
+            alt="Profile Picture"
+            id="profile-img"
+            class="rounded-circle"
+            style="width: 40px; height: 40px;"
+            />
+          </div>
+          <!-- Image and name dev -->
+          <!-- Logout dev -->
+          <div class="d-flex gap-2 p-2">
+            <button
+              class="btn btn-outline-danger"
+              type="submit"
+              id="logout-btn"
+              onclick="logoutBtn()"
+            >
+              Logout
+            </button>
+          </div>
+          <!-- Logout dev -->
+      </nav>
+    </div>
+    <!-- NAVIGATION BAR -->
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+     <span>
+        <h1 id="author-name">
+            
+        </h1>
+     </span>
+    </div>
+    <div class="container" style="cursor: pointer;">
+        <div class="card shadow my-4">
+            <div class="card-header">
+                <img src="" alt="profile picture" class="rounded-circle border border-2" width="50" height="50" id="profile-image">
+                <span class="ms-2 fw-bold" id="post-username"></span>
+            </div>
+            <div class="card-body">
+                <img src="" alt="profile picture" style="display: block; margin: 0 auto;  width: 100%; max-width: 600px; height: auto;  border-radius: 10px; object-fit: cover;" id="image-post">
+                <h6 class="card-title" style="color: gray;"></h6>
+                <p class="card-text mt-3 pt-3" id="comment-body"></p>
+                <hr>
+                <i class="fa-solid fa-pen"></i><a href="#"> Comments</a>
+                <hr>
+            </div>
+            <div id="comments-container" class="container" style="background-color: rgb(242, 238, 238); border-radius: 10px;">
+              
+            </div>
+              <div id="comment-update" style="background-color: rgb(242, 238, 238); display: none; " class="container pb-2 ">
+                    <label for="new-comment" style=" margin-left: 5px;">Write acomment</label>
+                    <input type="text" id="new-comment" style=" width: 94%; border-radius: 5px; margin:10px 0 20px ;" placeholder="Add Your Coment Here">
+                    <span ><button id="send-comment" style="width: 5%; border-radius: 5px;" onclick="sendComment()">Send</button></span>
+                </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+     <script src="app.js" defer></script>
+  </body>
+  
+</html>
+
+<script>
+const urlParams = new URLSearchParams (window.location.search);
+    const id = urlParams.get("postid")
+        console.log(window.location.search)
+        console.log(id)
+
+    const baseUrl = "https://tarmeezacademy.com/api/v1";
+
+
+    setupUI()
+
+    function renderTags(tags) {
+    return tags.map(tag => `<span class="badge bg-secondary me-1">${tag}</span>`).join("");
+    }
+
+
+    async function loginBtn() {
+    const username = document.getElementById("userName-input").value;
+    const password = document.getElementById("password-input").value;
+    
+    try {
+        const response = await fetch(`${baseUrl}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+        console.error("Login failed:", data.message);
+        return;
+        }
+
+        localStorage.setItem("Token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        
+        const modal = document.getElementById("exampleModal");
+        const modalInstance = bootstrap.Modal.getInstance(modal);
+        modalInstance.hide();
+        setupUI();
+        showAlert('You have been logged in successfully.');
+    } catch (error) {
+        console.log("حدث خطأ:", error);
+    }
+    }
+
+
+    function setupUI() { 
+    const token = localStorage.getItem("Token");
+    const userRaw = localStorage.getItem("user");
+
+    const loginBtn = document.getElementById("login-btn");
+    const registerBtn = document.getElementById("register-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+    const createPostBtn = document.getElementById("createPost");
+    const profileDiv = document.getElementById("profile-div");
+    const commentUpdate = document.getElementById("comment-update");
+
+    if (token) {
+        // المستخدم مسجل دخول -> إخفاء أزرار الدخول والتسجيل
+        loginBtn.classList.add("d-none");
+        registerBtn.classList.add("d-none");
+        
+        
+        // إظهار أزرار التحكم والبروفايل (عن طريق إزالة كلاس الإخفاء)
+        logoutBtn.classList.remove("d-none");
+        commentUpdate.style.display = "block";
+        if (createPostBtn !=null){
+
+        createPostBtn.classList.remove("d-none");
+        }
+        
+        profileDiv.classList.remove("d-none");
+
+        // جلب وعرض بيانات البروفايل بأمان لضمان عدم كسر الصورة أو الاسم
+        if (userRaw && userRaw !== "undefined") {
+        try {
+            const user = JSON.parse(userRaw);
+            
+            // تحديث الاسم
+            const nameEl = document.getElementById("profile-name");
+            if (nameEl && user.name) {
+            nameEl.textContent = user.name;
+            }
+
+            // حل مشكلة الصورة المكسورة: التحقق من الرابط أولاً
+            const imgEl = document.getElementById("profile-img");
+            if (imgEl) {
+            if (user.profile_image && typeof user.profile_image === "string" && user.profile_image !== "") {
+                imgEl.src = user.profile_image;
+            } else {
+                // إذا كانت الصورة فارغة من السيرفر، نضع صورة افتراضية رمادية لمنع ظهور العلامة المكسورة
+                imgEl.src = "https://via.placeholder.com/40"; 
+            }
+            }
+        } catch (error) {
+            console.log("خطأ في قراءة بيانات المستخدم:", error);
+        }
+        }
+
+    } else {
+        // المستخدم غير مسجل -> إظهار أزرار الدخول والتسجيل
+        loginBtn.classList.remove("d-none");
+        registerBtn.classList.remove("d-none");
+        
+        // إخفاء البروفايل وأزرار التحكم
+        logoutBtn.classList.add("d-none");
+        createPostBtn.classList.add("d-none");
+        profileDiv.classList.add("d-none");
+       
+    }
+    }
+
+
+    function logoutBtn() {
+    localStorage.removeItem("Token"); // Remove the token from localStorage
+    localStorage.removeItem("user"); // Remove the user data from localStorage
+    
+    setupUI(); // Update the UI after logout
+    showAlert('You have been logged out successfully.'); // Show a success alert
+    }
+
+
+
+    async function registerBtn() {
+
+    const token = localStorage.getItem("Token");
+    const username = document.getElementById("reg-userName-input").value;
+    const name = document.getElementById("Name-input").value;
+    const password = document.getElementById("reg-password-input").value;
+    const image = document.getElementById("image-register-input").files[0];
+
+    let formData = new FormData();
+        formData.append("username", username);
+        formData.append("name", name);
+        formData.append("password", password);
+        if (image) {
+        formData.append("image", image);
+        }
+        try {
+            const response = await fetch(`${baseUrl}/register`, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                },
+                body: formData
+            });  
+        const data = await response.json();
+        localStorage.setItem("Token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        console.log(data)
+        document.getElementById("profile-name").innerHTML = data.username;
+        document.getElementById("profile-img").src = data.user.profile_image;
+        const modal = document.getElementById("registerModal");
+        const modalInstance = bootstrap.Modal.getInstance(modal);
+        modalInstance.hide();
+        setupUI();
+
+    } catch (error) {
+        // alert(error);
+        console.log("حدث خطأ:", error);
+
+    }
+    }
+
+
+    function showAlert(message, type="success") {
+    const alertPlaceholder = document.getElementById('liveAlertPlaceholder')
+    const appendAlert = (message, type) => {
+    const wrapper = document.createElement('div')
+    wrapper.innerHTML = [
+        `<div class="alert alert-${type} alert-dismissible" role="alert">`,
+        `   <div>${message}</div>`,
+        '   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>',
+        '</div>'
+    ].join('')
+
+    alertPlaceholder.append(wrapper)
+    }
+    appendAlert(message, type)
+    // setTimeout(() => {
+    //  const alert = bootstrap.Alert.getOrCreateInstance('#liveAlertPlaceholder')
+    // alert.()
+    // }, 3000);
+
+    }
+
+
+        
+    
+
+    getPost()
+
+    async function getPost() {
+    try {
+        const response = await fetch(`${baseUrl}/posts/${id}`);
+
+        console.log("Status:", response.status);
+        const post = await response.json();
+        let comments = post.data.comments;
+        console.log(comments)
+        const author = post.data.author;
+        document.getElementById("author-name").innerHTML = author.username + " Post"
+        document.getElementById("image-post").src = post.data.image
+        document.getElementById("profile-image").src = author.profile_image
+        document.getElementById("post-username").innerHTML = author.username
+        document.getElementById("comment-body").innerHTML = post.data.body
+        for(comment of comments){
+            document.getElementById("comments-container").innerHTML += 
+            ` <img src="${comment.author.profile_image}" alt="" id="coment-image" class="rounded-circle border border-2" width="50" height="50">
+              <span id="commen-username">${comment.author.username} </span>
+             
+              <p id="comments-body" class="mx-5" >${comment.body}</p>
+              <hr class="">
+              
+            `
+        }
+        }
+    catch (error) {
+        console.log("حدث خطأ:", error);
+    }
+    }
+
+
+async function sendComment() {
+
+  const commentBody = document.getElementById("new-comment").value;
+  const token = localStorage.getItem("Token");
+
+  try {
+
+    const response = await fetch(`${baseUrl}/posts/${id}/comments`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        body: commentBody
+      })
+    });
+
+    console.log("Status:", response.status);
+
+   const text = await response.text();
+showAlert("comment success created", "success")
+   console.log("Status:", response.status);
+   console.log("Response:", text);
+
+  } catch (error) {
+    showAlert("Empty Comment", "danger")
+  }
+ getPost()
+}
+
+
+</script>
